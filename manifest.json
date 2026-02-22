@@ -1,0 +1,39 @@
+{
+  "manifest_version": 2,
+  "name": "Whisper Voice Input",
+  "version": "1.1",
+  "description": "Voice input via OpenAI Whisper API — русский и другие языки",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "whisper-voice@ai-developer.local",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "browser_action": {
+    "default_icon": {
+      "48": "icons/mic-off.svg"
+    },
+    "default_title": "Whisper Voice Input",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "icons": {
+    "48": "icons/mic-off.svg",
+    "96": "icons/mic-off.svg"
+  }
+}
